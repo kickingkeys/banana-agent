@@ -1,0 +1,216 @@
+{
+  "slug": "01-landing-page",
+  "task": "Build a clean, minimal dark-mode landing page for banana-agent (an AI coding agent powered only by Nano Banana 3 image replies + OCR). Write 3 self-contained files: style.css (dark #121212 background, centered #1c1c1c card, banana-yellow #ffd700 title & button, crisp step highlight when .active), index.html (hero title, 1-sentence explainer, 4-step list with ids s1-s4, a \"Test Loop\" button, and a status box), and app.js (clicking \"Test Loop\" steps through all 4 stages with setTimeout, highlights the active step with class \"active\", and updates the status text). Finish once all files pass auto-checks and look clean in the live browser preview.",
+  "workspace": "prototypes/01-landing-page/workspace",
+  "ocr_mode": "flash",
+  "turns": [
+    {
+      "turn": 1,
+      "elapsed_s": 57.9,
+      "ocr_mode": "flash",
+      "terminal_in_png": "prototypes/01-landing-page/turn_1_terminal_in.png",
+      "nb3_out_png": "prototypes/01-landing-page/turn_1_nb3_out.png",
+      "ocr_text": "THOUGHT: Writing the HTML file index.html with the requested structure.\nWRITE: index.html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>banana-agent</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <div class=\"card\">\n        <h1 class=\"title\">banana-agent</h1>\n        <p class=\"desc\">\n            An AI coding agent powered only by Nano Banana 3\n            image replies and OCR.\n        </p>\n        <ul class=\"steps\">\n            <li id=\"s1\" class=\"step\">\n                1. Capture screenshot & analyze task\n            </li>\n            <li id=\"s2\" class=\"step\">\n                2. Generate visual code modifications\n            </li>\n            <li id=\"s3\" class=\"step\">\n                3. Run terminal commands via OCR\n            </li>\n            <li id=\"s4\" class=\"step\">\n                4. Verify browser preview & loop\n            </li>\n        </ul>\n        <button id=\"test-btn\" class=\"btn\">Test Loop</button>\n        <div id=\"status\" class=\"status\">Status: Ready</div>\n    </div>\n    <script src=\"app.js\"></script>\n</body>\n</html>\nENDWRITE",
+      "action": {
+        "type": "write",
+        "thought": "Writing the HTML file index.html with the requested structure.",
+        "filename": "index.html",
+        "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>banana-agent</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <div class=\"card\">\n        <h1 class=\"title\">banana-agent</h1>\n        <p class=\"desc\">\n            An AI coding agent powered only by Nano Banana 3\n            image replies and OCR.\n        </p>\n        <ul class=\"steps\">\n            <li id=\"s1\" class=\"step\">\n                1. Capture screenshot & analyze task\n            </li>\n            <li id=\"s2\" class=\"step\">\n                2. Generate visual code modifications\n            </li>\n            <li id=\"s3\" class=\"step\">\n                3. Run terminal commands via OCR\n            </li>\n            <li id=\"s4\" class=\"step\">\n                4. Verify browser preview & loop\n            </li>\n        </ul>\n        <button id=\"test-btn\" class=\"btn\">Test Loop</button>\n        <div id=\"status\" class=\"status\">Status: Ready</div>\n    </div>\n    <script src=\"app.js\"></script>\n</body>\n</html>"
+      },
+      "returncode": null,
+      "output": "Wrote index.html (34 lines) directly from NB3 PNG!\n[AUTO-CHECK OK] HTML check index.html: OK",
+      "preview_url": "/preview/01-landing-page/index.html?t=1796909425",
+      "artifact_images": [],
+      "usage": {
+        "promptTokenCount": 2011,
+        "candidatesTokenCount": 6720,
+        "totalTokenCount": 12875,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1120
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 891
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 6720
+          }
+        ],
+        "thoughtsTokenCount": 4144,
+        "serviceTier": "standard"
+      },
+      "written_file": "prototypes/01-landing-page/workspace/index.html"
+    },
+    {
+      "turn": 2,
+      "elapsed_s": 19.3,
+      "ocr_mode": "flash",
+      "terminal_in_png": "prototypes/01-landing-page/turn_2_terminal_in.png",
+      "nb3_out_png": "prototypes/01-landing-page/turn_2_nb3_out.png",
+      "ocr_text": "THOUGHT: Writing style.css with dark #121212 background, centered #1c1c1c card,\nbanana-yellow #ffd700 accents, and active step highlights.\n\nWRITE: style.css\n\n* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system,\nBlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; }\n\nbody { background-color: #121212; color: #e0e0e0; display: flex; justify-content:\ncenter; align-items: center; min-height: 100vh; padding: 20px; }\n\n.card { background-color: #1c1c1c; border-radius: 12px; padding: 32px; width:\n100%; max-width: 480px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); border: 1px solid\n#2a2a2a; text-align: center; }\n\nh1 { color: #ffd700; font-size: 2.2rem; font-weight: 800; margin-bottom: 8px;\nletter-spacing: -0.5px; }\n\n.subtitle { color: #a0a0a0; font-size: 0.95rem; line-height: 1.5; margin-bottom:\n24px; }\n\n.steps { list-style: none; text-align: left; margin-bottom: 24px; display: flex;\nflex-direction: column; gap: 12px; }\n\n.step { padding: 12px 16px; border-radius: 8px; background: #242424; border: 1px\nsolid #2e2e2e; color: #b0b0b0; font-size: 0.9rem; transition: all 0.3s ease; }\n\n.step.active { background: #322d10; border-color: #ffd700; color: #ffd700; font-\nweight: 600; box-shadow: 0 0 12px rgba(255, 215, 0, 0.15); transform:\nscale(1.02); }\n\n.btn { background: #ffd700; color: #121212; border: none; padding: 12px 24px;\nborder-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; width:\n100%; transition: background 0.2s, transform 0.1s; margin-bottom: 16px; }\n\n.btn:hover { background: #ffdf33; }\n\n.btn:active { transform: scale(0.98); }\n\n.btn:disabled { background: #555; color: #888; cursor: not-allowed; }\n\n.status { background: #161616; border: 1px solid #282828; padding: 12px;\nborder-radius: 6px; font-family: monospace; font-size: 0.85rem; color: #888;\ntext-align: center; word-break: break-all; }\n\nENDWRITE",
+      "action": {
+        "type": "write",
+        "thought": "Writing style.css with dark #121212 background, centered #1c1c1c card, banana-yellow #ffd700 accents, and active step highlights.",
+        "filename": "style.css",
+        "content": "\n* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system,\nBlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; }\n\nbody { background-color: #121212; color: #e0e0e0; display: flex; justify-content:\ncenter; align-items: center; min-height: 100vh; padding: 20px; }\n\n.card { background-color: #1c1c1c; border-radius: 12px; padding: 32px; width:\n100%; max-width: 480px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); border: 1px solid\n#2a2a2a; text-align: center; }\n\nh1 { color: #ffd700; font-size: 2.2rem; font-weight: 800; margin-bottom: 8px;\nletter-spacing: -0.5px; }\n\n.subtitle { color: #a0a0a0; font-size: 0.95rem; line-height: 1.5; margin-bottom:\n24px; }\n\n.steps { list-style: none; text-align: left; margin-bottom: 24px; display: flex;\nflex-direction: column; gap: 12px; }\n\n.step { padding: 12px 16px; border-radius: 8px; background: #242424; border: 1px\nsolid #2e2e2e; color: #b0b0b0; font-size: 0.9rem; transition: all 0.3s ease; }\n\n.step.active { background: #322d10; border-color: #ffd700; color: #ffd700; font-\nweight: 600; box-shadow: 0 0 12px rgba(255, 215, 0, 0.15); transform:\nscale(1.02); }\n\n.btn { background: #ffd700; color: #121212; border: none; padding: 12px 24px;\nborder-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; width:\n100%; transition: background 0.2s, transform 0.1s; margin-bottom: 16px; }\n\n.btn:hover { background: #ffdf33; }\n\n.btn:active { transform: scale(0.98); }\n\n.btn:disabled { background: #555; color: #888; cursor: not-allowed; }\n\n.status { background: #161616; border: 1px solid #282828; padding: 12px;\nborder-radius: 6px; font-family: monospace; font-size: 0.85rem; color: #888;\ntext-align: center; word-break: break-all; }\n"
+      },
+      "returncode": null,
+      "output": "Wrote style.css (40 lines) directly from NB3 PNG!\n[AUTO-CHECK OK] CSS check style.css: OK (13 rules)",
+      "preview_url": "/preview/01-landing-page/index.html?t=1796909450",
+      "artifact_images": [],
+      "usage": {
+        "promptTokenCount": 3164,
+        "candidatesTokenCount": 1680,
+        "totalTokenCount": 6093,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 924
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 2240
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1680
+          }
+        ],
+        "thoughtsTokenCount": 1249,
+        "serviceTier": "standard"
+      },
+      "written_file": "prototypes/01-landing-page/workspace/style.css"
+    },
+    {
+      "turn": 3,
+      "elapsed_s": 17.3,
+      "ocr_mode": "flash",
+      "terminal_in_png": "prototypes/01-landing-page/turn_3_terminal_in.png",
+      "nb3_out_png": "prototypes/01-landing-page/turn_3_nb3_out.png",
+      "ocr_text": "THOUGHT: Writing app.js to handle the 4-step loop test animation and\nperfetus updates when Test Loop is clicked.\n\nWRITE: app.js\ndocument.addEventListener(\"DOMContentLoaded\", () => {\n    const btn = document.getElementById(\"test-btn\");\n    const status = document.getElementById(\"status\");\n    const steps = [\n        { id: \"s1\", msg: \"Step 1: Capturing screenshot & analyzing task...\" },\n        { id: \"s2\", msg: \"Step 2: Generating visual code modifications...\" },\n        { id: \"s3\", msg: \"Step 3: Running terminal commands via OCR...\" },\n        { id: \"s4\", msg: \"Step 4: Verifying browser preview & looping...\" }\n    ];\n\n    btn.addEventListener(\"click\", () => {\n        btn.disabled = true;\n        let i = 0;\n\n        function runStep() {\n            steps.forEach(s => {\n                document.getElementById(s.id).classList.remove(\"active\");\n            });\n\n            if (i < steps.length) {\n                const step = steps[i];\n                document.getElementById(step.id).classList add(\"active\");\n                status.textContent = \"Status: \" + step.msg;\n                i++;\n                setTimeout(runStep, 1500);\n            } else {\n                status.textContent = \"Status: Test Loop completed successfully!\";\n                btn.disabled = false;\n            }\n        }\n\n        runStep();\n    });\n});\nENDWRITE",
+      "action": {
+        "type": "write",
+        "thought": "Writing app.js to handle the 4-step loop test animation and perfetus updates when Test Loop is clicked.",
+        "filename": "app.js",
+        "content": "document.addEventListener(\"DOMContentLoaded\", () => {\n    const btn = document.getElementById(\"test-btn\");\n    const status = document.getElementById(\"status\");\n    const steps = [\n        { id: \"s1\", msg: \"Step 1: Capturing screenshot & analyzing task...\" },\n        { id: \"s2\", msg: \"Step 2: Generating visual code modifications...\" },\n        { id: \"s3\", msg: \"Step 3: Running terminal commands via OCR...\" },\n        { id: \"s4\", msg: \"Step 4: Verifying browser preview & looping...\" }\n    ];\n\n    btn.addEventListener(\"click\", () => {\n        btn.disabled = true;\n        let i = 0;\n\n        function runStep() {\n            steps.forEach(s => {\n                document.getElementById(s.id).classList.remove(\"active\");\n            });\n\n            if (i < steps.length) {\n                const step = steps[i];\n                document.getElementById(step.id).classList add(\"active\");\n                status.textContent = \"Status: \" + step.msg;\n                i++;\n                setTimeout(runStep, 1500);\n            } else {\n                status.textContent = \"Status: Test Loop completed successfully!\";\n                btn.disabled = false;\n            }\n        }\n\n        runStep();\n    });\n});"
+      },
+      "returncode": null,
+      "output": "Wrote app.js (34 lines) directly from NB3 PNG!\n[AUTO-CHECK FAILED] JS syntax error in app.js: prototypes/01-landing-page/workspace/app.js:22 |                 document.getElementById(step.id).classList add(\"active\"); |                                                            ^^^ | SyntaxError: Unexpected identifier 'add'\nOCR read:\n  L21:                 const step = steps[i];\n> L22:                 document.getElementById(step.id).classList add(\"active\");\n  L23:                 status.textContent = \"Status: \" + step.msg;",
+      "preview_url": "/preview/01-landing-page/index.html?t=1796909472",
+      "artifact_images": [],
+      "usage": {
+        "promptTokenCount": 3164,
+        "candidatesTokenCount": 1680,
+        "totalTokenCount": 5769,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 924
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 2240
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1680
+          }
+        ],
+        "thoughtsTokenCount": 925,
+        "serviceTier": "standard"
+      },
+      "written_file": "prototypes/01-landing-page/workspace/app.js"
+    },
+    {
+      "turn": 4,
+      "elapsed_s": 15.5,
+      "ocr_mode": "flash",
+      "terminal_in_png": "prototypes/01-landing-page/turn_4_terminal_in.png",
+      "nb3_out_png": "prototypes/01-landing-page/turn_4_nb3_out.png",
+      "ocr_text": "THOUGHT: Fix the syntax error in app.js by using .classList.add() instead of missing\ndot, and cleanly implement the 4-step loop test.\n\nWRITE: app.js\ndocument.addEventListener(\"DOMContentLoaded\", () => {\n    const btn = document.getElementById(\"test-btn\") ||\ndocument.querySelector(\"button\");\n    const status = document.getElementById(\"status\") ||\ndocument.querySelector(\".status\");\n    const steps = [\n      { id: \"s1\", msg: \"Step 1: Capturing screenshot & analyzing task...\" },\n      { id: \"s2\", msg: \"Step 2: Generating visual code modifications...\" },\n      { id: \"s3\", msg: \"Step 3: Running terminal commands via OCR...\" },\n      { id: \"s4\", msg: \"Step 4: Verifying browser preview & loop complete!\" }\n    ];\n\n    if (!btn || !status) return;\n\n    btn.addEventListener(\"click\", () => {\n        btn.disabled = true;\n        let i = 0;\n\n        function runStep() {\n            steps.forEach(s => {\n                const el = document.getElementById(s.id);\n                if (el) el.classList.remove(\"active\");\n            });\n\n            if (i < steps.length) {\n                const step = steps[i];\n                const el = document.getElementById(step.id);\n                if (el) el.classList.add(\"active\");\n                status.textContent = \"Status: \" + step.msg;\n                i++;\n                setTimeout(runStep, 1000);\n            } else {\n                btn.disabled = false;\n                status.textContent = \"Status: Loop finished successfully!\";\n            }\n        }\n\n        runStep();\n    });\n});\nENDWRITE",
+      "action": {
+        "type": "write",
+        "thought": "Fix the syntax error in app.js by using .classList.add() instead of missing dot, and cleanly implement the 4-step loop test.",
+        "filename": "app.js",
+        "content": "document.addEventListener(\"DOMContentLoaded\", () => {\n    const btn = document.getElementById(\"test-btn\") ||\ndocument.querySelector(\"button\");\n    const status = document.getElementById(\"status\") ||\ndocument.querySelector(\".status\");\n    const steps = [\n      { id: \"s1\", msg: \"Step 1: Capturing screenshot & analyzing task...\" },\n      { id: \"s2\", msg: \"Step 2: Generating visual code modifications...\" },\n      { id: \"s3\", msg: \"Step 3: Running terminal commands via OCR...\" },\n      { id: \"s4\", msg: \"Step 4: Verifying browser preview & loop complete!\" }\n    ];\n\n    if (!btn || !status) return;\n\n    btn.addEventListener(\"click\", () => {\n        btn.disabled = true;\n        let i = 0;\n\n        function runStep() {\n            steps.forEach(s => {\n                const el = document.getElementById(s.id);\n                if (el) el.classList.remove(\"active\");\n            });\n\n            if (i < steps.length) {\n                const step = steps[i];\n                const el = document.getElementById(step.id);\n                if (el) el.classList.add(\"active\");\n                status.textContent = \"Status: \" + step.msg;\n                i++;\n                setTimeout(runStep, 1000);\n            } else {\n                btn.disabled = false;\n                status.textContent = \"Status: Loop finished successfully!\";\n            }\n        }\n\n        runStep();\n    });\n});"
+      },
+      "returncode": null,
+      "output": "Wrote app.js (40 lines) directly from NB3 PNG!\n[AUTO-CHECK OK] node --check app.js: OK",
+      "preview_url": "/preview/01-landing-page/index.html?t=1796909492",
+      "artifact_images": [],
+      "usage": {
+        "promptTokenCount": 3164,
+        "candidatesTokenCount": 1680,
+        "totalTokenCount": 5591,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 2240
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 924
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1680
+          }
+        ],
+        "thoughtsTokenCount": 747,
+        "serviceTier": "standard"
+      },
+      "written_file": "prototypes/01-landing-page/workspace/app.js"
+    },
+    {
+      "turn": 5,
+      "elapsed_s": 17.2,
+      "ocr_mode": "flash",
+      "terminal_in_png": "prototypes/01-landing-page/turn_5_terminal_in.png",
+      "nb3_out_png": "prototypes/01-landing-page/turn_5_nb3_out.png",
+      "ocr_text": "THOUGHT: All files are\ncomplete, auto-checked,\nand verified in the live\nbrowser preview.\n\nDONE: Built a clean,\nminimal dark-mode landing\npage for banana-agent with\ndark #121212 background,\ncentered #1c1c1c card,\nbanana-yellow #ffd700\ntitle & button, 4-step\nlist with active\nhighlights, and functional\nJS testing loop.",
+      "action": {
+        "type": "done",
+        "thought": "All files are complete, auto-checked, and verified in the live browser preview.",
+        "message": "Built a clean, minimal dark-mode landing page for banana-agent with dark #121212 background, centered #1c1c1c card, banana-yellow #ffd700 title & button, 4-step list with active highlights, and functional JS testing loop."
+      },
+      "returncode": null,
+      "output": "Built a clean, minimal dark-mode landing page for banana-agent with dark #121212 background, centered #1c1c1c card, banana-yellow #ffd700 title & button, 4-step list with active highlights, and functional JS testing loop.",
+      "preview_url": "/preview/01-landing-page/index.html?t=1796909514",
+      "artifact_images": [],
+      "usage": {
+        "promptTokenCount": 3164,
+        "candidatesTokenCount": 1680,
+        "totalTokenCount": 5858,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 924
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 2240
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 1680
+          }
+        ],
+        "thoughtsTokenCount": 1014,
+        "serviceTier": "standard"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BANANA-SYNTH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="synth-container">
+    <header>
+      <h1>BANANA-SYNTH</h1>
+      <div class="controls">
+        <button id="playBtn">Play</button>
+        <div class="ctrl">
+          <label for="wave">Waveform:</label>
+          <select id="wave">
+            <option value="sawtooth">Sawtooth</option>
+            <option value="square">Square</option>
+            <option value="triangle">Triangle</option>
+            <option value="sine">Sine</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="bpm">BPM: <span id="bpmVal">120</span></label>
+          <input type="range" id="bpm" min="80" max="160" value="120">
+        </div>
+      </div>
+    </header>
+    <div id="grid" class="sequencer"></div>
+    <div id="keys" class="keyboard"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+* { box-sizing: border-box; }
+body { background: #121214; color: #fff; font-family: system-ui, sans-serif;
+display: flex; flex-direction: column; align-items: center; margin: 0;
+padding: 20px; }
+h1 { font-family: monospace; color: #f1c40f; margin: 10px 0; white-space:
+nowrap; }
+.container, #app { width: 100%; max-width: 440px; display: flex; flex-
+direction: column; gap: 15px; }
+.panel, .controls { background: #1c1c22; padding: 15px; border-radius: 12px;
+border: 1px solid #2d2d38; display: flex; flex-direction: column; gap: 10px;
+}
+.control-row { display: flex; align-items: center; justify-content: space-
+between; gap: 10px; }
+button { width: 100%; padding: 10px; background: #e0e0e0; border: none;
+border-radius: 6px; font-weight: bold; cursor: pointer; }
+button:active { background: #ccc; }
+select, input[type="range"] { flex: 1; padding: 6px; border-radius: 4px; }
+#grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px;
+background: #1c1c22; padding: 12px; border-radius: 12px; border: 1px solid
+#2d2d38; width: 100%; }
+.cell { aspect-ratio: 1; background: #2a2a35; border-radius: 6px; border: 1px
+solid #3a3a4a; cursor: pointer; transition: all 0.15s ease; }
+.cell.active { background: #f1c40f; border-color: #fff; box-shadow: 0 0 10px
+#f1c40f; }
+.cell.playhead { border: 2px solid #ffffff; box-shadow: 0 0 8px #ffffff; }
+.cell.active.playhead { background: #ffffff; border: 2px solid #f1c40f; box-
+shadow: 0 0 14px #f1c40f, 0 0 8px #fff; }
+#keyboard { display: flex; gap: 6px; width: 100%; margin-top: 10px; }
+.key { flex: 1; height: 100px; background: #f8f8f8; color: #111; font-weight:
+bold; font-size: 11px; display: flex; align-items: flex-end; justify-content:
+center; padding-bottom: 6px; border-radius: 4px; cursor: pointer; box-shadow:
+0 4px 0 #bbb; user-select: none; }
+.key:active, .key.active { background: #e0e0e0; transform: translateY(2px);
+box-shadow: 0 2px 0 #999; }
+
+.synth-container {
+    width: 640px; max-width: 95vw;
+    border: 3px solid #f39c12; background: #1e1e24;
+    padding: 24px; border-radius: 12px;
+}
+#playBtn {
+    background: #f1c40f; color: #111; border: none;
+    padding: 8px 18px; border-radius: 6px;
+    font-weight: bold;
+}
+#playBtn.playing { background: #e74c3c; color: #fff; }
+#grid {
+    display: grid; grid-template-columns: repeat(8, 1fr);
+    gap: 8px; margin: 16px 0;
+}
+.cell { min-height: 42px; }
+#keys {
+    display: flex; flex-direction: row; gap: 6px;
+    width: 100%;
+}
+.key {
+    flex: 1; width: auto; height: 110px;
+    display: flex; align-items: flex-end;
+    justify-content: center; padding-bottom: 10px;
+}
